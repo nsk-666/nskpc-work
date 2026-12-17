@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель nskPC</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script defer src="/client.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body class="admin-page">
+  <header class="admin-topbar">
+    <div><a class="admin-brand" href="/">nskPC</a><span>Админ-панель</span></div>
+    <div><a href="/">В магазин ↗</a><button type="button" id="adminLogout" hidden>Выйти</button></div>
+  </header>
+  <main class="admin-main">
+    <section class="admin-panel admin-login" id="adminLogin" hidden>
+      <h1>Вход в админ-панель</h1>
+      <form id="adminLoginForm">
+        <label>Электронная почта<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-btn" type="submit">Войти</button>
+      </form>
+      <p class="admin-feedback" id="adminLoginMessage" role="status"></p>
+    </section>
+    <p id="adminLoading" role="status">Проверяем вход…</p>
+    <section id="adminWorkspace" hidden>
+      <nav class="admin-nav" aria-label="Разделы управления">
+        <button type="button" id="productsNav" aria-pressed="true">Товары</button>
+        <button type="button" id="ordersNav" aria-pressed="false">Заказы</button>
+      </nav>
+      <p class="admin-feedback" id="workspaceMessage" role="status" hidden></p>
+      <section class="admin-panel" id="productsPanel">
+        <div class="admin-section-heading">
+          <h1>Товары</h1>
+          <button type="button" class="primary-btn" id="newProduct">+ Добавить товар</button>
+        </div>
+        <div class="admin-table-scroll">
+          <table>
+            <thead><tr><th>Товар</th><th>Категория</th><th>Цена</th><th>В каталоге</th><th><span class="sr-only">Действия</span></th></tr></thead>
+            <tbody id="adminProducts"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="admin-panel" id="ordersPanel" hidden>
+        <div class="admin-section-heading"><h1>Заказы</h1><button type="button" id="refreshOrders">Обновить</button></div>
+        <div class="admin-table-scroll">
+          <table>
+            <thead><tr><th>Заказ</th><th>Покупатель</th><th>Получение</th><th>Статус</th><th>Сумма</th><th><span class="sr-only">Действия</span></th></tr></thead>
+            <tbody id="adminOrders"></tbody>
+          </table>
+        </div>
+        <button type="button" id="moreOrders" hidden>Показать ещё</button>
+      </section>
+    </section>
+  </main>
+  <dialog class="admin-dialog" id="productEditor" aria-labelledby="productEditorTitle">
+    <form id="productForm">
+      <div class="admin-section-heading"><h2 id="productEditorTitle">Товар</h2><button type="button" data-dismiss="productEditor" aria-label="Закрыть">×</button></div>
+      <div class="admin-form-grid">
+        <label>Название<input name="name" maxlength="240" required></label>
+        <label>Категория<select name="category"><option>Игровые ПК</option><option>Ноутбуки</option><option>Комплектующие</option><option>Периферия</option></select></label>
+        <label>Цена, ₽<input name="price" type="number" min="0" max="1000000000" step="1" required></label>
+        <label>Ссылка на фото (HTTPS)<input name="image" type="url" maxlength="2000" placeholder="https://"></label>
+        <label>Краткие характеристики<input name="specs" maxlength="240"></label>
+        <label>Метка товара<input name="label" maxlength="240"></label>
+        <label class="admin-wide">Описание<textarea name="description" rows="3" maxlength="4000"></textarea></label>
+      </div>
+      <details>
+        <summary>Подробные характеристики</summary>
+        <div class="admin-form-grid">
+          <label>Процессор<input name="cpu" maxlength="240"></label>
+          <label>Видеокарта<input name="gpu" maxlength="240"></label>
+          <label>Оперативная память<input name="ram" maxlength="240"></label>
+          <label>Накопитель<input name="storage" maxlength="240"></label>
+          <label>Материнская плата или платформа<input name="motherboard" maxlength="240"></label>
+          <label>Питание<input name="power" maxlength="240"></label>
+          <label>Гарантия<input name="warranty" maxlength="240"></label>
+        </div>
+      </details>
+      <label class="admin-check"><input name="active" type="checkbox" checked> Показывать в каталоге</label>
+      <p class="admin-feedback" id="productMessage" role="status"></p>
+      <button class="primary-btn" type="submit">Сохранить товар</button>
+    </form>
+  </dialog>
+  <dialog class="admin-dialog" id="orderEditor" aria-labelledby="orderTitle">
+    <form id="orderForm">
+      <div class="admin-section-heading"><h2 id="orderTitle">Заказ</h2><button type="button" data-dismiss="orderEditor" aria-label="Закрыть">×</button></div>
+      <div id="orderDetails"></div>
+      <label>Статус<select name="status" required></select></label>
+      <p class="admin-feedback" id="orderMessage" role="status"></p>
+      <button class="primary-btn" type="submit">Сохранить статус</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nskPC — магазин компьютеров</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="nskPC — на главную"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Логотип nskPC"><path d="M8 9.5 24 3l16 6.5v29L24 45 8 38.5z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 31V17h5v2.2c1.2-1.7 2.8-2.6 5-2.6 3.8 0 6 2.5 6 6.6V31h-5v-8.1c0-2-1-3.1-2.8-3.1-1.9 0-3.2 1.3-3.2 3.4V31z" fill="currentColor"/><path d="M34 17v14" stroke="#65dcff" stroke-width="3" stroke-linecap="round"/></svg><span>nskPC</span></a>
+    <p class="tagline">Компьютеры для учёбы, работы и игр</p>
+    <div class="header-actions">
+      <button class="text-btn" id="accountBtn">Войти</button>
+      <button class="cart-btn" id="cartBtn">Корзина <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#catalog">Каталог</a>
+    <a href="#advantages">Преимущества</a>
+    <a href="#about">О магазине</a>
+    <a href="#footer">Контакты</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ТЕХНИКА ДЛЯ ТВОИХ ЗАДАЧ</span>
+        <h1>Найди свой<br><span>идеальный компьютер</span></h1>
+        <p>Подбор компьютеров и комплектующих для игр, работы и учёбы.</p>
+        <a class="primary-btn" href="#catalog">Перейти в каталог <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Игровой компьютер">
+        <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1000&q=85" alt="Игровой компьютер с подсветкой">
+      </div>
+    </section>
+
+    <section class="categories">
+      <a href="#catalog" data-category="Игровые ПК"><img class="category-photo" src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=max&w=240&q=85" alt="Игровой компьютер" loading="lazy"><span><b>Игровые ПК</b><small>Мощность для игр</small></span><span class="arrow">↗</span></a>
+      <a href="#catalog" data-category="Ноутбуки"><img class="category-photo" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=max&w=240&q=85" alt="Ноутбук" loading="lazy"><span><b>Ноутбуки</b><small>Работа и учёба</small></span><span class="arrow">↗</span></a>
+      <a href="#catalog" data-category="Комплектующие"><img class="category-photo" src="https://images.unsplash.com/photo-1756576170672-1123237f1d77?auto=format&fit=max&w=240&q=85" alt="Компьютерный блок питания" loading="lazy"><span><b>Комплектующие</b><small>Собери свой ПК</small></span><span class="arrow">↗</span></a>
+    </section>
+
+    <section class="catalog section" id="catalog">
+      <div class="section-heading">
+        <div><span class="eyebrow">НАШ АССОРТИМЕНТ</span><h2>Популярные товары</h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск компьютеров и товаров..." aria-label="Поиск товаров"><button id="clearSearch" title="Очистить поиск">×</button></div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="Все товары">Все товары</button>
+        <button class="filter" data-category="Игровые ПК">Игровые ПК</button>
+        <button class="filter" data-category="Ноутбуки">Ноутбуки</button>
+        <button class="filter" data-category="Комплектующие">Комплектующие</button>
+        <button class="filter" data-category="Периферия">Периферия</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="pagination" id="pagination" hidden></div>
+      <p class="empty-state" id="emptyState" hidden>По вашему запросу ничего не найдено. Попробуйте изменить поиск.</p>
+    </section>
+
+    <section class="advantages section" id="advantages">
+      <div><span class="eyebrow">ПОЧЕМУ NSKPC</span><h2>Техника без лишних сложностей</h2></div>
+      <div class="adv-grid">
+        <article><span>✓</span><h3>Понятный выбор</h3><p>Характеристики и цены собраны в одном каталоге.</p></article>
+        <article><span>⚡</span><h3>Для разных задач</h3><p>Товары для учёбы, повседневной работы и игр.</p></article>
+        <article><span>♡</span><h3>Удобная корзина</h3><p>Добавляйте товары и оформляйте учебный заказ.</p></article>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div><span class="eyebrow">О ПРОЕКТЕ</span><h2>nskPC — магазин компьютерной техники</h2></div>
+      <p>Учебный проект интернет-магазина компьютерной техники. Каталог товаров, учётные записи, корзины и оформленные заказы хранятся в базе данных SQLite на сервере.</p>
+    </section>
+  </main>
+
+  <footer id="footer"><a class="logo" href="#" aria-label="nskPC — на главную"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="Логотип nskPC"><path d="M8 9.5 24 3l16 6.5v29L24 45 8 38.5z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 31V17h5v2.2c1.2-1.7 2.8-2.6 5-2.6 3.8 0 6 2.5 6 6.6V31h-5v-8.1c0-2-1-3.1-2.8-3.1-1.9 0-3.2 1.3-3.2 3.4V31z" fill="currentColor"/><path d="M34 17v14" stroke="#65dcff" stroke-width="3" stroke-linecap="round"/></svg><span>nskPC</span></a><div class="footer-contact"><p><strong>Контакты</strong></p><p>Адрес: Республика Мордовия, г. Саранск</p><p>Телефон: +7 (8342) 00-00-00</p><p>Учебный проект · 2026</p></div><p>Демонстрационный магазин компьютеров</p></footer>
+
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal-close" data-close="accountModal" aria-label="Закрыть">×</button>
+      <div class="modal-tabs" id="accountTabs"><button class="tab active" data-mode="login">Вход</button><button class="tab" data-mode="register">Регистрация</button></div>
+      <h2 id="accountTitle">Вход в аккаунт</h2>
+      <form id="accountForm">
+        <label id="nameLabel" hidden>Имя<input id="nameInput" maxlength="100" autocomplete="name" placeholder="Как к вам обращаться"></label>
+        <label>Электронная почта<input id="emailInput" type="email" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
+        <label>Пароль<input id="passwordInput" type="password" required minlength="6" autocomplete="current-password" placeholder="Введите пароль"></label>
+        <button class="primary-btn full" type="submit" id="accountSubmit">Войти</button>
+      </form>
+      <p class="form-message" id="accountMessage" role="status"></p>
+      <a class="primary-btn" id="storeAdminLink" href="/admin" hidden>Админ-панель</a>
+      <button class="logout-btn" id="logoutBtn" hidden>Выйти из аккаунта</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="modal wide-modal product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" data-close="productModal" aria-label="Закрыть">×</button>
+      <div id="productDetailContent"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal" hidden>
+    <section class="modal wide-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <button class="modal-close" data-close="cartModal" aria-label="Закрыть">×</button>
+      <h2 id="cartTitle">Корзина</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
+      <button class="primary-btn full" id="checkoutBtn">Оформить заказ</button>
+      <p class="form-message" id="checkoutMessage" role="status"></p>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <section class="modal wide-modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" data-close="checkoutModal" aria-label="Закрыть">×</button>
+      <span class="eyebrow">ПОСЛЕДНИЙ ШАГ</span>
+      <h2 id="checkoutTitle">Оформление заказа</h2>
+      <p class="modal-note">Заполните контактные данные и выберите удобный способ получения.</p>
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="checkout-form">
+          <h3>Контактные данные</h3>
+          <label>Имя и фамилия<input id="checkoutName" name="customerName" required maxlength="100" autocomplete="name" placeholder="Например, Иван Иванов"></label>
+          <div class="checkout-fields">
+            <label>Телефон<input id="checkoutPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+7 900 000-00-00"></label>
+            <label>Электронная почта<input id="checkoutEmail" name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+          </div>
+          <h3>Получение заказа</h3>
+          <label>Способ получения<select id="deliveryMethod" name="deliveryMethod"><option value="Самовывоз">Самовывоз</option><option value="Курьер">Курьерская доставка</option></select></label>
+          <label id="deliveryAddressLabel" hidden>Адрес доставки<input id="deliveryAddress" name="address" autocomplete="street-address" placeholder="Город, улица, дом, квартира"></label>
+          <h3>Оплата</h3>
+          <label>Способ оплаты<select id="paymentMethod" name="paymentMethod"><option value="При получении">При получении</option><option value="Банковская карта (демо)">Банковская карта (демо)</option></select></label>
+          <label>Комментарий к заказу<textarea id="checkoutComment" name="comment" rows="3" maxlength="500" placeholder="Например, удобное время для связи"></textarea></label>
+          <p class="checkout-hint">Это учебный магазин: онлайн-оплата не выполняется, данные заказа сохраняются в локальной базе SQLite.</p>
+          <p class="form-message" id="checkoutFormMessage" role="status"></p>
+          <button class="primary-btn full" type="submit" id="placeOrderBtn">Подтвердить заказ</button>
+        </form>
+        <aside class="checkout-summary"><h3>Ваш заказ</h3><div id="checkoutSummaryItems"></div><div class="checkout-summary-total"><span>К оплате</span><strong id="checkoutSummaryTotal">0 ₽</strong></div></aside>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

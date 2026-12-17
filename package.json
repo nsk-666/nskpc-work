@@ -1,0 +1,15 @@
+{
+  "name": "nskpc-store",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Учебный интернет-магазин nskPC с SQLite (sql.js, без C++ сборки)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "sql.js": "^1.13.0"
+  }
+}
